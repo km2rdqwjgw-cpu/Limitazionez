@@ -190,6 +190,62 @@
       "title": "Räkna högt samtidigt.",
       "instruction": "Spela ett enkelt riff och räkna högt \"1, 2, 3, 4\" samtidigt. Låt räkningen styra dig.",
       "ideas": ["Tappar du räkningen — börja om riffen."]
+    },
+    {
+      "id": "word-rumania",
+      "kicker": "Word · Trigger",
+      "title": "Rumänien.",
+      "instruction": "Spela vad ordet väcker hos dig.",
+      "ideas": []
+    },
+    {
+      "id": "word-spanish",
+      "kicker": "Word · Trigger",
+      "title": "Något spanskt.",
+      "instruction": "Spela vad detta väcker hos dig.",
+      "ideas": []
+    },
+    {
+      "id": "word-sea",
+      "kicker": "Word · Trigger",
+      "title": "Havet.",
+      "instruction": "Spela vad ordet väcker hos dig.",
+      "ideas": []
+    },
+    {
+      "id": "word-hug",
+      "kicker": "Word · Trigger",
+      "title": "En kram.",
+      "instruction": "Spela vad detta väcker hos dig.",
+      "ideas": []
+    },
+    {
+      "id": "word-monday",
+      "kicker": "Word · Trigger",
+      "title": "Måndag morgon.",
+      "instruction": "Spela vad detta väcker hos dig.",
+      "ideas": []
+    },
+    {
+      "id": "word-fire",
+      "kicker": "Word · Trigger",
+      "title": "Eld.",
+      "instruction": "Spela vad ordet väcker hos dig.",
+      "ideas": []
+    },
+    {
+      "id": "word-secret",
+      "kicker": "Word · Trigger",
+      "title": "En hemlighet.",
+      "instruction": "Spela vad detta väcker hos dig.",
+      "ideas": []
+    },
+    {
+      "id": "word-yellow",
+      "kicker": "Word · Trigger",
+      "title": "Något gult.",
+      "instruction": "Spela vad detta väcker hos dig.",
+      "ideas": []
     }
   ]
 }
