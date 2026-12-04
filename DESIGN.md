@@ -136,6 +136,8 @@ Beslutade (denna version):
 - Uppåtpil borttagen.
 - Tillbaka = svepgest, ej knapp.
 - Ingen "avsluta"-knapp (iOS hanterar stängning; feedbackarket är rundens slut).
+- Knappen heter **"New Random Limitation Exercise"** och fungerar som skip: nästa utmaning direkt, utan betyg.
+- Betygsättningen (frågan "Väckte övningen inspiration och lust?" + fem emojis 1–5) ligger synlig direkt under knappen på huvudvyn — ett tryck betygsätter nuvarande övning och skapar nästa direkt. Inget separat ark.
 
 Ännu öppna:
 - Exakt utmaningsbibliotek och kombinationsmotor (byggs i nästa steg).

@@ -33,23 +33,15 @@
   .ideas.open{display:block;animation:fadein .25s ease;}
   @keyframes fadein{from{opacity:0}to{opacity:1}}
   #create{height:56px;border:none;border-radius:28px;background:var(--accent);color:#fff;
-    font-size:17px;font-weight:600;width:100%;cursor:pointer;margin:16px 0 8px;}
+    font-size:17px;font-weight:600;width:100%;cursor:pointer;margin:16px 0 20px;}
   #create:active{transform:scale(.98);}
-  .hint{text-align:center;font-size:11px;color:var(--sec);}
-  #sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;z-index:10;}
-  #sheet.open{display:flex;animation:fadein .2s ease;}
-  #sheetInner{background:var(--bgCard);width:100%;border-radius:24px 24px 0 0;
-    padding:36px 24px calc(32px + env(safe-area-inset-bottom));text-align:center;
-    animation:slideup .3s ease;}
-  @keyframes slideup{from{transform:translateY(100%)}to{transform:translateY(0)}}
-  #sheetInner h2{font-size:20px;font-weight:600;line-height:1.35;margin-bottom:28px;}
+  .rateQ{text-align:center;font-size:14px;color:var(--sec);margin-bottom:14px;}
   .scale{display:flex;justify-content:space-between;padding:0 8px;}
-  .step{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:8px;
+  .step{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:6px;
     width:60px;cursor:pointer;padding:8px 0;}
-  .step .emoji{font-size:34px;}
+  .step .emoji{font-size:30px;}
   .step .label{font-size:11px;color:var(--sec);}
-  #skip{margin-top:28px;background:none;border:none;color:var(--sec);font-size:14px;
-    text-decoration:underline;cursor:pointer;padding:8px;}
+  .hint{text-align:center;font-size:11px;color:var(--sec);margin-top:14px;}
 </style>
 </head>
 <body>
@@ -65,16 +57,10 @@
       <div class="ideas" id="ideas"></div>
     </div>
   </div>
-  <button id="create">Create</button>
+  <button id="create">New Random Limitation Exercise</button>
+  <div class="rateQ">Väckte övningen inspiration och lust?</div>
+  <div class="scale" id="scale"></div>
   <div class="hint">Svep åt höger på kortet = föregående utmaning</div>
-</div>
-
-<div id="sheet">
-  <div id="sheetInner">
-    <h2>Hur mycket inspiration<br>väckte övningen?</h2>
-    <div class="scale" id="scale"></div>
-    <button id="skip">Hoppa över — ny utmaning direkt</button>
-  </div>
 </div>
 
 <script>
@@ -132,7 +118,6 @@ function advance(withRating, value){
     store.skips[id] = (store.skips[id] || 0) + 1;
   }
   store.save();
-  document.getElementById("sheet").classList.remove("open");
   store.history.push(current);
   showCard(nextChallenge());
 }
@@ -193,9 +178,7 @@ document.getElementById("ideasToggle").addEventListener("click", () => {
   document.getElementById("chev").textContent = ideas.classList.contains("open") ? "▴" : "▾";
 });
 
-document.getElementById("create").addEventListener("click", () => {
-  document.getElementById("sheet").classList.add("open");
-});
+document.getElementById("create").addEventListener("click", () => advance(false, 0));
 
 const scale = document.getElementById("scale");
 STEPS.forEach(([emoji, label], i) => {
@@ -219,8 +202,6 @@ cardWrap.addEventListener("touchend", e => {
     showCard(prev);
   }
 }, {passive:true});
-
-document.getElementById("skip").addEventListener("click", () => advance(false, 0));
 
 render(nextChallenge());
 </script>
