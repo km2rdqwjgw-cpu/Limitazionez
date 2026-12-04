@@ -139,17 +139,31 @@ function makeCombination(){
   };
 }
 
+function ratingCount(id){ return (store.ratings[id] || []).length; }
+function avgRating(id){
+  const r = store.ratings[id];
+  return r && r.length ? r.reduce((a, b) => a + b, 0) / r.length : null;
+}
+function skipCount(id){ return store.skips[id] || 0; }
+
 function nextChallenge(){
   const remaining = CHALLENGES.filter(c => !store.used.has(c.id));
   const pool = remaining.length ? remaining : CHALLENGES;
-  if (Math.random() < 0.25) return makeCombination();
-  const next = pick(pool);
+  const roll = Math.random();
+  if (roll < 0.25) return makeCombination();
+  const bekant = pool.filter(c => ratingCount(c.id) >= 3 && avgRating(c.id) >= 4 && skipCount(c.id) < 2);
+  const nytt = pool.filter(c => ratingCount(c.id) === 0);
+  let pickFrom;
+  if (roll < 0.55 && bekant.length) pickFrom = bekant;
+  else pickFrom = nytt.length ? nytt : (bekant.length ? bekant : pool);
+  const next = pick(pickFrom);
   store.used.add(next.id);
   return next;
 }
 
 function render(ch){
   current = ch;
+  localStorage.setItem("limitations.current", ch.id);
   document.getElementById("kicker").textContent = ch.kicker;
   document.getElementById("title").textContent = ch.title;
   document.getElementById("instr").textContent = ch.instruction;
@@ -203,7 +217,10 @@ cardWrap.addEventListener("touchend", e => {
   }
 }, {passive:true});
 
-render(nextChallenge());
+const savedId = localStorage.getItem("limitations.current");
+const initial = CHALLENGES.find(c => c.id === savedId) || nextChallenge();
+store.used.add(initial.id);
+render(initial);
 </script>
 </body>
 </html>
