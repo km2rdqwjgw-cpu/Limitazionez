@@ -48,6 +48,8 @@
     width:60px;cursor:pointer;padding:8px 0;}
   .step .emoji{font-size:34px;}
   .step .label{font-size:11px;color:var(--sec);}
+  #skip{margin-top:28px;background:none;border:none;color:var(--sec);font-size:14px;
+    text-decoration:underline;cursor:pointer;padding:8px;}
 </style>
 </head>
 <body>
@@ -71,6 +73,7 @@
   <div id="sheetInner">
     <h2>Hur mycket inspiration<br>väckte övningen?</h2>
     <div class="scale" id="scale"></div>
+    <button id="skip">Hoppa över — ny utmaning direkt</button>
   </div>
 </div>
 
@@ -104,10 +107,29 @@ const STEPS = [["😐","Inte alls"],["🙂","Lite"],["😊","En del"],["🤩","M
 
 const store = {
   ratings: JSON.parse(localStorage.getItem("limitations.ratings") || "{}"),
+  skips: JSON.parse(localStorage.getItem("limitations.skips") || "{}"),
   history: [],
   used: new Set(),
-  save() { localStorage.setItem("limitations.ratings", JSON.stringify(this.ratings)); }
+  save() {
+    localStorage.setItem("limitations.ratings", JSON.stringify(this.ratings));
+    localStorage.setItem("limitations.skips", JSON.stringify(this.skips));
+  }
 };
+
+function advance(withRating, value){
+  if (withRating){
+    const id = current.id;
+    if (!store.ratings[id]) store.ratings[id] = [];
+    store.ratings[id].push(value);
+  } else {
+    const id = current.id;
+    store.skips[id] = (store.skips[id] || 0) + 1;
+  }
+  store.save();
+  document.getElementById("sheet").classList.remove("open");
+  store.history.push(current);
+  showCard(nextChallenge());
+}
 
 let current = null;
 
@@ -174,15 +196,7 @@ STEPS.forEach(([emoji, label], i) => {
   const b = document.createElement("button");
   b.className = "step";
   b.innerHTML = `<span class="emoji">${emoji}</span><span class="label">${label}</span>`;
-  b.addEventListener("click", () => {
-    const id = current.id;
-    if (!store.ratings[id]) store.ratings[id] = [];
-    store.ratings[id].push(i + 1);
-    store.save();
-    document.getElementById("sheet").classList.remove("open");
-    store.history.push(current);
-    showCard(nextChallenge());
-  });
+  b.addEventListener("click", () => advance(true, i + 1));
   scale.appendChild(b);
 });
 
@@ -199,6 +213,8 @@ cardWrap.addEventListener("touchend", e => {
     showCard(prev);
   }
 }, {passive:true});
+
+document.getElementById("skip").addEventListener("click", () => advance(false, 0));
 
 render(nextChallenge());
 </script>
