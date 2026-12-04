@@ -155,6 +155,41 @@
       "title": "Samma sak, sorgligare.",
       "instruction": "Spela ett enkelt motiv två gånger. Andra gången ska det låta sorgligare.",
       "ideas": ["Sänk tempot en aning.", "Spela samma toner en halvton lägre om du kan."]
+    },
+    {
+      "id": "autopilot-off",
+      "kicker": "Rhythm · Autopilot",
+      "title": "Starta på fel slag.",
+      "instruction": "Spela något du kan utantill — men börja på uppslaget (slag 2 eller 4) istället för slag 1.",
+      "ideas": ["Låt början kännas ovant.", "Räkna in tyst först."]
+    },
+    {
+      "id": "shift-one-beat",
+      "kicker": "Rhythm · Autopilot",
+      "title": "Förskjut ett slag.",
+      "instruction": "Ta ett enkelt mönster du brukar spela och flytta hela mönstret ett slag framåt.",
+      "ideas": ["Det ska kännas fel i början — det är meningen."]
+    },
+    {
+      "id": "backbeat-only",
+      "kicker": "Rhythm · Pulse",
+      "title": "Bara slag 2 och 4.",
+      "instruction": "Spela något där du bara slår an på slag 2 och 4 — ingenting annat.",
+      "ideas": ["Låt tystnaden mellan slagen vara med i musiken."]
+    },
+    {
+      "id": "clap-first",
+      "kicker": "Rhythm · Autopilot",
+      "title": "Klappa först.",
+      "instruction": "Klappa en rytm utan att spela — spela sedan exakt samma rytm på gitarren.",
+      "ideas": ["Håll klappet enkelt, fyra slag.", "Om det skiljer sig — klappa igen."]
+    },
+    {
+      "id": "count-aloud",
+      "kicker": "Conceptual · Autopilot",
+      "title": "Räkna högt samtidigt.",
+      "instruction": "Spela ett enkelt riff och räkna högt \"1, 2, 3, 4\" samtidigt. Låt räkningen styra dig.",
+      "ideas": ["Tappar du räkningen — börja om riffen."]
     }
   ]
 }
