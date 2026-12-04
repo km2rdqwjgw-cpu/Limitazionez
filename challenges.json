@@ -1,0 +1,118 @@
+{
+  "version": "0.1",
+  "language": "sv",
+  "challenges": [
+    {
+      "id": "three-notes",
+      "kicker": "Musical · Creative",
+      "title": "Tre toner.",
+      "instruction": "Välj tre valfria toner och skapa en musikalisk fras med dem.",
+      "ideas": ["Låt en av tonerna vara ett mollackord.", "Börja och sluta på samma ton."]
+    },
+    {
+      "id": "leave-a-gap",
+      "kicker": "Rhythm · Creative challenge",
+      "title": "Lämna ett tomrum.",
+      "instruction": "Spela ett enkelt riff. Ta sedan bort en del av det och försök behålla samma musikaliska känsla.",
+      "ideas": ["Prova att ta bort en ton, en takt eller ett anslag.", "Låt tystnaden bli en del av riffet."]
+    },
+    {
+      "id": "two-strings",
+      "kicker": "Technical · Strings",
+      "title": "Två strängar räcker.",
+      "instruction": "Spela något bara på två valfria strängar — inga andra får klinga.",
+      "ideas": ["Välj två strängar som ligger långt ifrån varandra.", "Använd bara ett finger per hand."]
+    },
+    {
+      "id": "chord-tones",
+      "kicker": "Musical · Chords",
+      "title": "Bara ackordtoner.",
+      "instruction": "Spela ett motiv där varje ton du använder finns med i ett och samma ackord.",
+      "ideas": ["Välj ett sjundeackord för större färg.", "Byt ackord mitt i motivet, behåll samma toner."]
+    },
+    {
+      "id": "bluesy-motif",
+      "kicker": "Creative · Style",
+      "title": "Skapa ett bluesigt motiv.",
+      "instruction": "Improvisera ett kort motiv som känns bluesigt — inga andra regler.",
+      "ideas": ["Använd blåstoner (b3, b5, b7) över ett enkelt ackord.", "Sväng fraserna — börja på uppslaget ibland."]
+    },
+    {
+      "id": "vary-rhythm",
+      "kicker": "Rhythm · Variation",
+      "title": "Variera rytmen, inte tonerna.",
+      "instruction": "Ta ett enkelt motiv och ändra bara rytmen på det — samma toner hela tiden.",
+      "ideas": ["Spela samma toner men med synkoper.", "Dela in motivet i två olika långa och korta slag."]
+    },
+    {
+      "id": "one-finger",
+      "kicker": "Technical · Fingers",
+      "title": "Ett finger.",
+      "instruction": "Spela en hel fras med bara ett finger på samma sträng.",
+      "ideas": ["Låt tonen klinga ut mellan slagen.", "Använd olika band för att få olika toner."]
+    },
+    {
+      "id": "no-open-strings",
+      "kicker": "Technical · Strings",
+      "title": "Inga lösa strängar.",
+      "instruction": "Spela något där varje ton du slår an är greppad — inga lösa strängar får ljuda.",
+      "ideas": []
+    },
+    {
+      "id": "interval-jump",
+      "kicker": "Musical · Intervals",
+      "title": "Bara stora intervall.",
+      "instruction": "Bygg en fras där varje nytt steg är minst en kvart eller större.",
+      "ideas": ["Hoppa mellan oktaver.", "Använd bara kvinter och septimor."]
+    },
+    {
+      "id": "silence-first",
+      "kicker": "Rhythm · Creative",
+      "title": "Börja med tystnad.",
+      "instruction": "Spela en takt helt tyst först. Låt sedan musiken komma in efter pausen.",
+      "ideas": ["Räkna in tystnaden högt för dig själv.", "Låt pausen vara olika lång varje gång."]
+    },
+    {
+      "id": "repeat-twist",
+      "kicker": "Creative · Motif",
+      "title": "Upprepa med en tvist.",
+      "instruction": "Spela samma korta motiv tre gånger — ändra något litet varje gång.",
+      "ideas": ["Ändra bara sista tonen.", "Ändra bara rytmen i sista repetitionen."]
+    },
+    {
+      "id": "high-position",
+      "kicker": "Technical · Position",
+      "title": "Högst upp på halsen.",
+ "instruction": "Spela en fras enbart på de tre översta banden.",
+      "ideas": ["Försök få det att låta öppet ändå.", "Använd mycket vibrato."]
+    },
+    {
+      "id": "one-chord",
+      "kicker": "Musical · Chords",
+      "title": "Ett enda ackord.",
+      "instruction": "Spela fritt över ett enda ackord i tio sekunder — utforska vad som händer.",
+      "ideas": ["Låt ackordet ljuda länge och spela ovanpå.", "Byt mellan dur och moll på samma grundton."]
+    },
+    {
+      "id": "break-the-pattern",
+      "kicker": "Conceptual",
+      "title": "Bryt ditt eget mönster.",
+      "instruction": "Spela något du redan kan väl — men bryt av medvetet där du brukar fortsätta.",
+      "ideas": ["Stanna där du brukar gå vidare.", "Byt riktning mitt i frasen."]
+    },
+    {
+      "id": "question-answer",
+      "kicker": "Creative · Phrasing",
+      "title": "Fråga och svar.",
+      "instruction": "Spela en kort fras som en fråga, och besvara den med en annan.",
+      "ideas": ["Låt svaret börja på samma ton som frågan slutade.", "Gör svaret kortare än frågan."]
+    },
+    {
+      "id": "slow-only",
+      "kicker": "Rhythm · Tempo",
+      "title": "Bara långsamt.",
+      "instruction": "Spela något du kan snabbt — men i halva tempot eller långsammare.",
+      "ideas": ["Låt varje ton få tid att klinga ut helt.", "Fokusera på ett enda anslag i taget."]
+    }
+  ]
+}

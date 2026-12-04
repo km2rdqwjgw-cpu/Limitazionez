@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Limitations — designförhandsvisning</title>
+<style>
+  :root{
+    --bg:#0B0B10; --bgCard:#16161E; --line:rgba(255,255,255,.08);
+    --accent:#4C8DFF; --text:#F5F5F7; --sec:rgba(245,245,247,.60);
+    --dot:rgba(255,255,255,.05);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,'SF Pro Text','Helvetica Neue',Arial,sans-serif;}
+  body{background:var(--bg);color:var(--text);display:flex;flex-wrap:wrap;gap:32px;justify-content:center;padding:40px 24px;}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;
+    background-image:radial-gradient(var(--dot) 1px, transparent 1px);
+    background-size:24px 24px;}
+  .phone{width:390px;height:844px;border:1px solid var(--line);border-radius:40px;position:relative;
+    padding:24px;display:flex;flex-direction:column;background:var(--bg);overflow:hidden;}
+  .phone h2{position:absolute;top:-28px;left:0;font-size:13px;color:var(--sec);font-weight:400;}
+  .wordmark-row{display:flex;justify-content:center;padding:12px 0 8px;}
+  .wordmark{font-size:15px;font-weight:600;}
+  .center{flex:1;display:flex;align-items:center;}
+  .card{background:var(--bgCard);border:1px solid var(--line);border-radius:24px;padding:32px 28px;width:100%;}
+  .kicker{color:var(--accent);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;}
+  .card h1{font-size:28px;font-weight:700;margin:14px 0 16px;line-height:1.2;}
+  .card p{font-size:17px;line-height:1.45;color:var(--text);}
+  .ideas-toggle{margin-top:22px;color:var(--sec);font-size:15px;cursor:pointer;user-select:none;}
+  .ideas{display:none;margin-top:12px;color:var(--sec);font-size:15px;line-height:1.5;
+    border-left:2px solid var(--accent);padding-left:14px;}
+  .ideas.open{display:block;}
+  .create{height:56px;border-radius:28px;background:var(--accent);color:#fff;font-size:17px;font-weight:600;
+    display:flex;align-items:center;justify-content:center;}
+  .sheet-wrap{position:absolute;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;}
+  .sheet{background:var(--bgCard);width:100%;border-radius:24px 24px 0 0;padding:36px 24px 48px;text-align:center;}
+  .sheet h3{font-size:20px;font-weight:600;margin-bottom:28px;line-height:1.35;}
+  .scale{display:flex;justify-content:space-between;padding:0 8px;}
+  .step{display:flex;flex-direction:column;align-items:center;gap:8px;width:60px;}
+  .step .emoji{font-size:34px;}
+  .step .label{font-size:11px;color:var(--sec);line-height:1.2;}
+  .hint{font-size:11px;color:var(--sec);text-align:center;margin-top:14px;}
+</style>
+</head>
+<body>
+
+  <div class="phone">
+    <h2>Huvudvy — med frivilliga idéer</h2>
+    <div class="wordmark-row"><span class="wordmark">Limitations</span></div>
+    <div class="center">
+      <div class="card">
+        <div class="kicker">Rhythm · Creative challenge</div>
+        <h1>Lämna ett tomrum.</h1>
+        <p>Spela ett enkelt riff. Ta sedan bort en del av det och försök behålla samma musikaliska känsla.</p>
+        <div class="ideas-toggle" onclick="document.getElementById('ideas1').classList.toggle('open')">Behöver du en idé? ▾</div>
+        <div class="ideas" id="ideas1">Prova att ta bort en ton, en takt eller ett anslag. Låt tystnaden bli en del av riffet.</div>
+      </div>
+    </div>
+    <div class="create">Create</div>
+    <div class="hint">Svep från vänster kant = föregående utmaning</div>
+  </div>
+
+  <div class="phone">
+    <h2>Huvudvy — utmaning utan frivilliga idéer</h2>
+    <div class="wordmark-row"><span class="wordmark">Limitations</span></div>
+    <div class="center">
+      <div class="card">
+        <div class="kicker">Strings · Musical</div>
+        <h1>Tre toner.</h1>
+        <p>Välj tre valfria toner och skapa en musikalisk fras med dem.</p>
+      </div>
+    </div>
+    <div class="create">Create</div>
+  </div>
+
+  <div class="phone">
+    <h2>Feedbackvy — visas efter Create</h2>
+    <div class="wordmark-row"><span class="wordmark">Limitations</span></div>
+    <div class="center">
+      <div class="card">
+        <div class="kicker">Rhythm · Creative challenge</div>
+        <h1>Lämna ett tomrum.</h1>
+        <p>Spela ett enkelt riff. Ta sedan bort en del av det …</p>
+      </div>
+    </div>
+    <div class="create">Create</div>
+    <div class="sheet-wrap">
+      <div class="sheet">
+        <h3>Hur mycket inspiration<br>väckte övningen?</h3>
+        <div class="scale">
+          <div class="step"><span class="emoji">😐</span><span class="label">Inte alls</span></div>
+          <div class="step"><span class="emoji">🙂</span><span class="label">Lite</span></div>
+          <div class="step"><span class="emoji">😊</span><span class="label">En del</span></div>
+          <div class="step"><span class="emoji">🤩</span><span class="label">Mycket</span></div>
+          <div class="step"><span class="emoji">🔥</span><span class="label">Massor</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
