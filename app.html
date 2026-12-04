@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Limitations</title>
+<style>
+  :root{
+    --bg:#0B0B10; --bgCard:#16161E; --line:rgba(255,255,255,.08);
+    --accent:#4C8DFF; --text:#F5F5F7; --sec:rgba(245,245,247,.60);
+    --dot:rgba(255,255,255,.05);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;
+    font-family:-apple-system,'SF Pro Text','Helvetica Neue',Arial,sans-serif;}
+  html,body{height:100%;}
+  body{background:var(--bg);color:var(--text);overflow:hidden;touch-action:pan-y;}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;
+    background-image:radial-gradient(var(--dot) 1px, transparent 1px);
+    background-size:24px 24px;}
+  #app{position:fixed;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 24px env(safe-area-inset-bottom);}
+  .wordmark{text-align:center;font-size:15px;font-weight:600;padding:12px 0 8px;user-select:none;}
+  #cardWrap{flex:1;display:flex;align-items:center;min-height:0;}
+  #card{background:var(--bgCard);border:1px solid var(--line);border-radius:24px;
+    padding:32px 28px;width:100%;transition:opacity .3s ease, transform .3s ease;}
+  #card.out{opacity:0;transform:scale(.96);}
+  .kicker{color:var(--accent);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;}
+  h1{font-size:28px;font-weight:700;margin:14px 0 16px;line-height:1.2;}
+  .instr{font-size:17px;line-height:1.45;}
+  .ideas-toggle{margin-top:22px;background:none;border:none;color:var(--sec);font-size:15px;
+    cursor:pointer;display:flex;align-items:center;gap:6px;padding:8px 0;}
+  .ideas{display:none;margin-top:12px;color:var(--sec);font-size:15px;line-height:1.5;
+    border-left:2px solid var(--accent);padding-left:14px;}
+  .ideas.open{display:block;animation:fadein .25s ease;}
+  @keyframes fadein{from{opacity:0}to{opacity:1}}
+  #create{height:56px;border:none;border-radius:28px;background:var(--accent);color:#fff;
+    font-size:17px;font-weight:600;width:100%;cursor:pointer;margin:16px 0 8px;}
+  #create:active{transform:scale(.98);}
+  .hint{text-align:center;font-size:11px;color:var(--sec);}
+  #sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;z-index:10;}
+  #sheet.open{display:flex;animation:fadein .2s ease;}
+  #sheetInner{background:var(--bgCard);width:100%;border-radius:24px 24px 0 0;
+    padding:36px 24px calc(32px + env(safe-area-inset-bottom));text-align:center;
+    animation:slideup .3s ease;}
+  @keyframes slideup{from{transform:translateY(100%)}to{transform:translateY(0)}}
+  #sheetInner h2{font-size:20px;font-weight:600;line-height:1.35;margin-bottom:28px;}
+  .scale{display:flex;justify-content:space-between;padding:0 8px;}
+  .step{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:8px;
+    width:60px;cursor:pointer;padding:8px 0;}
+  .step .emoji{font-size:34px;}
+  .step .label{font-size:11px;color:var(--sec);}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="wordmark">Limitations</div>
+  <div id="cardWrap">
+    <div id="card">
+      <div class="kicker" id="kicker"></div>
+      <h1 id="title"></h1>
+      <p class="instr" id="instr"></p>
+      <button class="ideas-toggle" id="ideasToggle" style="display:none">Behöver du en idé?
+        <span id="chev">▾</span></button>
+      <div class="ideas" id="ideas"></div>
+    </div>
+  </div>
+  <button id="create">Create</button>
+  <div class="hint">Svep åt höger på kortet = föregående utmaning</div>
+</div>
+
+<div id="sheet">
+  <div id="sheetInner">
+    <h2>Hur mycket inspiration<br>väckte övningen?</h2>
+    <div class="scale" id="scale"></div>
+  </div>
+</div>
+
+<script>
+const CHALLENGES = [
+  {id:"three-notes",kicker:"Musical · Creative",title:"Tre toner.",instruction:"Välj tre valfria toner och skapa en musikalisk fras med dem.",ideas:["Låt en av tonerna vara ett mollackord.","Börja och sluta på samma ton."]},
+  {id:"leave-a-gap",kicker:"Rhythm · Creative challenge",title:"Lämna ett tomrum.",instruction:"Spela ett enkelt riff. Ta sedan bort en del av det och försök behålla samma musikaliska känsla.",ideas:["Prova att ta bort en ton, en takt eller ett anslag.","Låt tystnaden bli en del av riffet."]},
+  {id:"two-strings",kicker:"Technical · Strings",title:"Två strängar räcker.",instruction:"Spela något bara på två valfria strängar — inga andra får klinga.",ideas:["Välj två strängar som ligger långt ifrån varandra.","Använd bara ett finger per hand."]},
+  {id:"chord-tones",kicker:"Musical · Chords",title:"Bara ackordtoner.",instruction:"Spela ett motiv där varje ton du använder finns med i ett och samma ackord.",ideas:["Välj ett sjundeackord för större färg.","Byt ackord mitt i motivet, behåll samma toner."]},
+  {id:"bluesy-motif",kicker:"Creative · Style",title:"Skapa ett bluesigt motiv.",instruction:"Improvisera ett kort motiv som känns bluesigt — inga andra regler.",ideas:["Använd blåstoner (b3, b5, b7) över ett enkelt ackord.","Sväng fraserna — börja på uppslaget ibland."]},
+  {id:"vary-rhythm",kicker:"Rhythm · Variation",title:"Variera rytmen, inte tonerna.",instruction:"Ta ett enkelt motiv och ändra bara rytmen på det — samma toner hela tiden.",ideas:["Spela samma toner men med synkoper.","Dela in motivet i långa och korta slag."]},
+  {id:"one-finger",kicker:"Technical · Fingers",title:"Ett finger.",instruction:"Spela en hel fras med bara ett finger på samma sträng.",ideas:["Låt tonen klinga ut mellan slagen.","Använd olika band för att få olika toner."]},
+  {id:"no-open-strings",kicker:"Technical · Strings",title:"Inga lösa strängar.",instruction:"Spela något där varje ton du slår an är greppad — inga lösa strängar får ljuda.",ideas:[]},
+  {id:"interval-jump",kicker:"Musical · Intervals",title:"Bara stora intervall.",instruction:"Bygg en fras där varje nytt steg är minst en kvart eller större.",ideas:["Hoppa mellan oktaver.","Använd bara kvinter och septimor."]},
+  {id:"silence-first",kicker:"Rhythm · Creative",title:"Börja med tystnad.",instruction:"Spela en takt helt tyst först. Låt sedan musiken komma in efter pausen.",ideas:["Räkna in tystnaden högt för dig själv.","Låt pausen vara olika lång varje gång."]},
+  {id:"repeat-twist",kicker:"Creative · Motif",title:"Upprepa med en tvist.",instruction:"Spela samma korta motiv tre gånger — ändra något litet varje gång.",ideas:["Ändra bara sista tonen.","Ändra bara rytmen i sista repetitionen."]},
+  {id:"high-position",kicker:"Technical · Position",title:"Högst upp på halsen.",instruction:"Spela en fras enbart på de tre översta banden.",ideas:["Försök få det att låta öppet ändå.","Använd mycket vibrato."]},
+  {id:"one-chord",kicker:"Musical · Chords",title:"Ett enda ackord.",instruction:"Spela fritt över ett enda ackord i tio sekunder — utforska vad som händer.",ideas:["Låt ackordet ljuda länge och spela ovanpå.","Byt mellan dur och moll på samma grundton."]},
+  {id:"break-the-pattern",kicker:"Conceptual",title:"Bryt ditt eget mönster.",instruction:"Spela något du redan kan väl — men bryt av medvetet där du brukar fortsätta.",ideas:["Stanna där du brukar gå vidare.","Byt riktning mitt i frasen."]},
+  {id:"question-answer",kicker:"Creative · Phrasing",title:"Fråga och svar.",instruction:"Spela en kort fras som en fråga, och besvara den med en annan.",ideas:["Låt svaret börja på samma ton som frågan slutade.","Gör svaret kortare än frågan."]},
+  {id:"slow-only",kicker:"Rhythm · Tempo",title:"Bara långsamt.",instruction:"Spela något du kan snabbt — men i halva tempot eller långsammare.",ideas:["Låt varje ton få tid att klinga ut helt.","Fokusera på ett enda anslag i taget."]}
+];
+
+const COMBINATION_POOL = {
+  technical: ["Endast två strängar", "Ett finger på samma sträng", "Inga lösa strängar", "Endast tre översta banden"],
+  musical: ["Bara ackordtoner", "Bara stora intervall", "Endast tre toner", "Ett enda ackord"],
+  creative: ["Ett bluesigt motiv", "Variera rytmen utan att ändra tonerna", "Börja med en takt tystnad", "Upprepa motivet med en liten tvist"]
+};
+
+const STEPS = [["😐","Inte alls"],["🙂","Lite"],["😊","En del"],["🤩","Mycket"],["🔥","Massor"]];
+
+const store = {
+  ratings: JSON.parse(localStorage.getItem("limitations.ratings") || "{}"),
+  history: [],
+  used: new Set(),
+  save() { localStorage.setItem("limitations.ratings", JSON.stringify(this.ratings)); }
+};
+
+let current = null;
+
+function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+
+function makeCombination(){
+  const t = pick(COMBINATION_POOL.technical);
+  const m = pick(COMBINATION_POOL.musical);
+  const c = pick(COMBINATION_POOL.creative);
+  return {
+    id: "combo-" + Date.now(),
+    kicker: "Kombination · Technical + Musical + Creative",
+    title: "Blanda begränsningar.",
+    instruction: "Spela något där allt detta gäller samtidigt: " + t + " · " + m + " · " + c + ".",
+    ideas: ["Låt en av begränsningarna vara den viktigaste — börja där."]
+  };
+}
+
+function nextChallenge(){
+  const remaining = CHALLENGES.filter(c => !store.used.has(c.id));
+  const pool = remaining.length ? remaining : CHALLENGES;
+  if (Math.random() < 0.25) return makeCombination();
+  const next = pick(pool);
+  store.used.add(next.id);
+  return next;
+}
+
+function render(ch){
+  current = ch;
+  document.getElementById("kicker").textContent = ch.kicker;
+  document.getElementById("title").textContent = ch.title;
+  document.getElementById("instr").textContent = ch.instruction;
+  const toggle = document.getElementById("ideasToggle");
+  const ideas = document.getElementById("ideas");
+  ideas.classList.remove("open");
+  document.getElementById("chev").textContent = "▾";
+  if (ch.ideas && ch.ideas.length){
+    toggle.style.display = "flex";
+    ideas.innerHTML = ch.ideas.map(i => "→ " + i).join("<br>");
+  } else {
+    toggle.style.display = "none";
+    ideas.innerHTML = "";
+  }
+}
+
+function showCard(ch){
+  const card = document.getElementById("card");
+  card.classList.add("out");
+  setTimeout(() => { render(ch); card.classList.remove("out"); }, 250);
+}
+
+document.getElementById("ideasToggle").addEventListener("click", () => {
+  const ideas = document.getElementById("ideas");
+  ideas.classList.toggle("open");
+  document.getElementById("chev").textContent = ideas.classList.contains("open") ? "▴" : "▾";
+});
+
+document.getElementById("create").addEventListener("click", () => {
+  document.getElementById("sheet").classList.add("open");
+});
+
+const scale = document.getElementById("scale");
+STEPS.forEach(([emoji, label], i) => {
+  const b = document.createElement("button");
+  b.className = "step";
+  b.innerHTML = `<span class="emoji">${emoji}</span><span class="label">${label}</span>`;
+  b.addEventListener("click", () => {
+    const id = current.id;
+    if (!store.ratings[id]) store.ratings[id] = [];
+    store.ratings[id].push(i + 1);
+    store.save();
+    document.getElementById("sheet").classList.remove("open");
+    store.history.push(current);
+    showCard(nextChallenge());
+  });
+  scale.appendChild(b);
+});
+
+let touchStartX = null;
+const cardWrap = document.getElementById("cardWrap");
+cardWrap.addEventListener("touchstart", e => { touchStartX = e.touches[0].clientX; }, {passive:true});
+cardWrap.addEventListener("touchend", e => {
+  if (touchStartX === null) return;
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  touchStartX = null;
+  if (dx > 100 && store.history.length){
+    const prev = store.history.pop();
+    store.used.delete(current.id);
+    showCard(prev);
+  }
+}, {passive:true});
+
+render(nextChallenge());
+</script>
+</body>
+</html>
